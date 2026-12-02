@@ -43,13 +43,14 @@ public class InterfazBonito extends javax.swing.JFrame {
         Gamers = new javax.swing.JLabel();
         Fondo = new javax.swing.JLabel();
         Logo = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        usuario = new javax.swing.JTextPane();
         Contraseña = new javax.swing.JPasswordField();
         X = new javax.swing.JButton();
         InicarBotton = new javax.swing.JButton();
+        usuario = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setAutoRequestFocus(false);
+        setFocusableWindowState(false);
         setMaximumSize(new java.awt.Dimension(800, 500));
         setMinimumSize(new java.awt.Dimension(800, 500));
         setResizable(false);
@@ -111,17 +112,6 @@ public class InterfazBonito extends javax.swing.JFrame {
         Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/InterfazBonita/img/Logo.png"))); // NOI18N
         jPanel1.add(Logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 70, -1, -1));
 
-        usuario.setBackground(new java.awt.Color(255, 204, 255));
-        usuario.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
-        usuario.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                usuarioFocusGained(evt);
-            }
-        });
-        jScrollPane2.setViewportView(usuario);
-
-        jPanel1.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 250, 370, 40));
-
         Contraseña.setBackground(new java.awt.Color(255, 204, 255));
         Contraseña.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
         jPanel1.add(Contraseña, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 360, 370, 40));
@@ -139,6 +129,14 @@ public class InterfazBonito extends javax.swing.JFrame {
         InicarBotton.setForeground(new java.awt.Color(255, 255, 255));
         InicarBotton.setText("Iniciar sesión");
         jPanel1.add(InicarBotton, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 450, 150, 40));
+
+        usuario.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                usuarioFocusLost(evt);
+            }
+        });
+        usuario.addActionListener(this::usuarioActionPerformed);
+        jPanel1.add(usuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 260, 370, 40));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -164,6 +162,18 @@ public class InterfazBonito extends javax.swing.JFrame {
     private void XActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_XActionPerformed
         this.dispose();
     }//GEN-LAST:event_XActionPerformed
+
+    private void usuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_usuarioActionPerformed
+        usuario.setText("Ingrese su nombre de usuario");
+        usuario.setForeground(Color.GRAY);
+    }//GEN-LAST:event_usuarioActionPerformed
+
+    private void usuarioFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_usuarioFocusLost
+        if (usuario.getText().isEmpty()) {
+            usuario.setText("Ingrese su nombre de usuario");
+            usuario.setForeground(Color.GRAY);
+        }
+    }//GEN-LAST:event_usuarioFocusLost
 
     /**
      * @param args the command line arguments
@@ -201,8 +211,7 @@ public class InterfazBonito extends javax.swing.JFrame {
     private javax.swing.JLabel UsuarioTitle;
     private javax.swing.JButton X;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel paradise;
-    private javax.swing.JTextPane usuario;
+    private javax.swing.JTextField usuario;
     // End of variables declaration//GEN-END:variables
 }
