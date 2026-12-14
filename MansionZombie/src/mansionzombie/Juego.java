@@ -3,6 +3,7 @@ package mansionzombie;
 public class Juego {
 
     //Atributos
+    private boolean partidaEmpezada = true;
     private Superviviente superviviente;
     private int habitacionActual;
     private int numMaxHabitaciones;
@@ -11,9 +12,18 @@ public class Juego {
     private boolean salioDeLaMansion;
 
     private final Menu menu = new Menu();
+    
+    public boolean isPartidaEmpezada() {
+        return partidaEmpezada;
+    }
+
+    public void terminarPartida() {
+        boolean partidaEmpezada = false;
+    }
 
     //Metodos
     public void iniciarPartida() {
+        partidaEmpezada = true;
         Dificultad dificultad = menu.elegirDificultad();
         numMaxHabitaciones = dificultad.getNumHabitaciones();
         superviviente = new Superviviente();

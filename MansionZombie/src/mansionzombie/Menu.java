@@ -13,15 +13,19 @@ public class Menu {
         System.out.println(LINEA);
         System.out.println("BIENVENIDO A LA MANSIÓN ZOMBIE. ELIGE DIFICULTAD:");
         System.out.println("1. FÁCIL (5 HABITACIONES)");
-        System.out.println("2. DIFÍCIL (10 HABITACIONES)");
+        System.out.println("2. MEDIO (7 HABITACIONES)");
+        System.out.println("3. DIFÍCIL (10 HABITACIONES)");
         System.out.println(LINEA);
 
         ArrayList<Integer> validas = new ArrayList<>();
         validas.add(1);
         validas.add(2);
+        validas.add(3);
 
         if (leerOpcion(validas) == 1) {
             return Dificultad.FACIL;
+        } else if (leerOpcion(validas) == 2) {
+            return Dificultad.MEDIO;
         }
         return Dificultad.DIFICIL;
     }
