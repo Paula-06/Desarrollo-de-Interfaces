@@ -79,7 +79,7 @@ public class InterfazVideoJueo extends javax.swing.JFrame {
 
     private void CargarPartidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CargarPartidaActionPerformed
     if (juego.isPartidaEmpezada()) {
-        JOptionPane.showMessageDialog(this, "No exiate ningún archivo de guardado");
+        JOptionPane.showMessageDialog(this, "No existe ningún archivo de guardado");
         return;
     }
         juego.iniciarPartida();
