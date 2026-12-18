@@ -20,6 +20,16 @@ public class Juego {
     public void terminarPartida() {
         boolean partidaEmpezada = false;
     }
+    
+    public void iniciarPartida(Dificultad dificultad) {
+        partidaEmpezada = true;
+        numMaxHabitaciones = dificultad.getNumHabitaciones();
+        superviviente = new Superviviente();
+        habitacionActual = 1;
+        intentosBusqueda = 3;
+        zombiesHabitacion = 1;
+        salioDeLaMansion = false;
+    }
 
     //Metodos
     public void iniciarPartida() {
@@ -159,4 +169,10 @@ public class Juego {
     public boolean comprobarDerrota() {
         return !superviviente.comprobarVivo();
     }
+    
+    public Superviviente getSuperviviente() { return superviviente; }
+    public int getHabitacionActual()        { return habitacionActual; }
+    public int getIntentosBusqueda()        { return intentosBusqueda; }
+    public int getZombiesHabitacion()       { return zombiesHabitacion; }
+
 }

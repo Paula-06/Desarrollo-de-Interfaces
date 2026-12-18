@@ -10,15 +10,15 @@ import javax.swing.JOptionPane;
  *
  * @author Alumno Mañana
  */
-public class InterfazVideoJueo extends javax.swing.JFrame {
+public class PantallaInicio extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InterfazVideoJueo.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PantallaInicio.class.getName());
     private Juego juego = new Juego();
     
     /**
      * Creates new form InterfazVideoJueo
      */
-    public InterfazVideoJueo() {
+    public PantallaInicio() {
         initComponents();
         getContentPane().setComponentZOrder(Fondo, getContentPane().getComponentCount() - 1);
     }
@@ -39,6 +39,7 @@ public class InterfazVideoJueo extends javax.swing.JFrame {
         Fondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Mansion Zombie - Inicio");
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -50,6 +51,8 @@ public class InterfazVideoJueo extends javax.swing.JFrame {
 
         Jugar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Jugar.setText("Jugar");
+        Jugar.setToolTipText("");
+        Jugar.setName(""); // NOI18N
         Jugar.addActionListener(this::JugarActionPerformed);
         getContentPane().add(Jugar, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 100, 150, 30));
 
@@ -74,7 +77,11 @@ public class InterfazVideoJueo extends javax.swing.JFrame {
     }//GEN-LAST:event_HistorialActionPerformed
 
     private void JugarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JugarActionPerformed
-        // TODO add your handling code here:
+        VideoJuego ventana = new VideoJuego();
+        
+        ventana.setVisible(true);
+        this.dispose();
+        
     }//GEN-LAST:event_JugarActionPerformed
 
     private void CargarPartidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CargarPartidaActionPerformed
@@ -114,7 +121,7 @@ public class InterfazVideoJueo extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new InterfazVideoJueo().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new PantallaInicio().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
